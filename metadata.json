@@ -1,0 +1,8 @@
+{
+  "name": "ViboritaMath",
+  "description": "El clásico juego de la viborita con un giro matemático. Resuelve sucesiones aritméticas y come el número correcto para crecer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

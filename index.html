@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="El clásico juego de la viborita con un giro matemático. Resuelve sucesiones aritméticas y come el número correcto para crecer." />
+    <meta property="og:title" content="ViboritaMath" />
+    <meta property="og:description" content="El clásico juego de la viborita con un giro matemático. Resuelve sucesiones aritméticas y come el número correcto para crecer." />
+    <meta name="theme-color" content="#F4F6F9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ViboritaMath" />
+    <title>ViboritaMath</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              canvas: '#F4F6F9',
+              brand: {
+                50: '#EFF6FF',
+                100: '#DBEAFE',
+                200: '#BFDBFE',
+                500: '#2563EB',
+                600: '#1D4ED8',
+                700: '#1E40AF',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        background-color: #F4F6F9;
+        color: #0F172A;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+        touch-action: manipulation;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      @keyframes vm-pop-in {
+        0% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes vm-toast {
+        0% {
+          opacity: 0;
+          transform: translateY(6px) scale(0.96);
+        }
+        18% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        85% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-4px) scale(0.98);
+        }
+      }
+
+      @keyframes vm-board-shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-5px); }
+        40% { transform: translateX(5px); }
+        60% { transform: translateX(-3px); }
+        80% { transform: translateX(3px); }
+      }
+
+      @keyframes vm-float-soft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-2px); }
+      }
+
+      @keyframes vm-burst {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) translate(var(--bx), var(--by)) scale(0.35);
+        }
+      }
+
+      .animate-vm-pop-in {
+        animation: vm-pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .animate-vm-toast {
+        animation: vm-toast 1150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .animate-vm-shake {
+        animation: vm-board-shake 260ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      }
+
+      .animate-vm-float {
+        animation: vm-float-soft 2.2s ease-in-out infinite;
+      }
+
+      .animate-vm-burst {
+        animation: vm-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-vm-pop-in,
+        .animate-vm-toast,
+        .animate-vm-shake,
+        .animate-vm-float,
+        .animate-vm-burst {
+          animation: none !important;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+          "react/": "https://aistudiocdn.com/react@^19.2.1/",
+          "react": "https://aistudiocdn.com/react@^19.2.1"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
